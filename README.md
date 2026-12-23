@@ -5,13 +5,15 @@
 We give an alternative proof of the FlareZ123 classification (12 December 2026) for g=2kf+1, refuting the preperiod formula in van Berkel and Bosma’s Conjecture 9 (arXiv:2609.18522v1, §3, p. 10) by a finite comparison of interval endpoints. For integers f ≥ 5 and k ≥ 1, the least gap period is k(f+2). The least preperiod is f+1 for k=1, 2f+5 for k=2 and (2f+3)k+4 thereafter. Thus the formula fails exactly at the first two values of k in this residue class.
 
 - PDF: [frozen public file](paper.pdf)
+- DOI: [https://doi.org/10.5281/zenodo.25561040](https://doi.org/10.5281/zenodo.25561040)
+- Concept DOI: [https://doi.org/10.5281/zenodo.25561039](https://doi.org/10.5281/zenodo.25561039)
 - License: CC-BY-4.0
 - Version: 3
 - Mathesis record: [van-berkel-bosma-2026-conjecture-9](https://mathesis-omega-research.apps.chrono-ai.fun/papers/van-berkel-bosma-2026-conjecture-9?version=3)
 
 ## How to cite
 
-Haobo Ma, Wenlin Zhang (2026). Van Berkel and Bosma's preperiod conjecture for greedy 2-sumfree sequences: a short proof of the FlareZ123 classification for one residue class. Mathesis, version 3. https://mathesis-omega-research.apps.chrono-ai.fun/papers/van-berkel-bosma-2026-conjecture-9?version=3
+Haobo Ma, Wenlin Zhang (2026). Van Berkel and Bosma's preperiod conjecture for greedy 2-sumfree sequences: a short proof of the FlareZ123 classification for one residue class. Mathesis, version 3. https://doi.org/10.5281/zenodo.25561040
 
 ## Statement progress
 
