@@ -1,0 +1,23 @@
+{
+  "id": "van-berkel-bosma-2026-conjecture-9",
+  "revision": 3,
+  "problem_ids": [
+    "van-berkel-bosma-2026-conjecture-9"
+  ],
+  "topic": "Least gap preperiods for strict greedy 2-sumfree sequences with seeds f and 2kf+1",
+  "title": "Van Berkel and Bosma's preperiod conjecture for greedy 2-sumfree sequences: a short proof of the FlareZ123 classification for one residue class",
+  "creators": [
+    {
+      "name": "Haobo Ma",
+      "affiliation": "ChronoAI Pte Ltd, Singapore"
+    },
+    {
+      "name": "Wenlin Zhang",
+      "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore"
+    }
+  ],
+  "abstract": "We give an alternative proof of the FlareZ123 classification (12 December 2026) for g=2kf+1, refuting the preperiod formula in van Berkel and Bosma’s Conjecture 9 (arXiv:2609.18522v1, §3, p. 10) by a finite comparison of interval endpoints. For integers f ≥ 5 and k ≥ 1, the least gap period is k(f+2). The least preperiod is f+1 for k=1, 2f+5 for k=2 and (2f+3)k+4 thereafter. Thus the formula fails exactly at the first two values of k in this residue class.",
+  "summary": "An alternative proof of the FlareZ123 formulas for seeds f and 2kf+1 with f ≥ 5 and k ≥ 1 identifies the last gap that breaks periodicity. For seeds 5 and 21 the least gap preperiod is 15. The linked Lean theorem rules out 9.",
+  "license": "cc-by-4.0",
+  "evidence_url": "https://github.com/the-omega-institute/trureturing/blob/af3c3411b68ec4abe923a3913412b6c384056103/D5/S1/Words/Sumfree/StrictTwoSumfreePreperiodRefutation.lean"
+}

@@ -1,0 +1,78 @@
+{
+  "nodes": [
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s1",
+      "contributor": null,
+      "identity": "collected:van-berkel-bosma-2026-conjecture-9:3:s1",
+      "kind": "paper",
+      "label": "Theorem",
+      "lean_source": {
+        "revision": "af3c3411b68ec4abe923a3913412b6c384056103",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/af3c3411b68ec4abe923a3913412b6c384056103/D5/S1/Words/Sumfree/StrictTwoSumfreePreperiodRefutation.lean"
+      },
+      "lineage": "collected:van-berkel-bosma-2026-conjecture-9:s1",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "van-berkel-bosma-2026-conjecture-9",
+      "scope": "in_scope",
+      "statement": "Let $f\\ge5$, $k\\ge1$ be integers. For the strict greedy $2$-sumfree\nsequence with seeds $f,2kf+1$, the least period $P$ and least\npreperiod $Q$ of the first differences are\n\\[\n P=k(f+2),\\qquad Q=\\begin{cases}\n f+1& k=1,\\\\\n 2f+5& k=2,\\\\\n (2f+3)k+4& k\\ge3.\n \\end{cases}\n\\]",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Van Berkel and Bosma's preperiod conjecture for greedy 2-sumfree sequences: a short proof of the FlareZ123 classification for one residue class",
+      "toolchain": null,
+      "version": 3,
+      "work": "van-berkel-bosma-2026-conjecture-9"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s2",
+      "contributor": null,
+      "identity": "collected:van-berkel-bosma-2026-conjecture-9:3:s2",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "af3c3411b68ec4abe923a3913412b6c384056103",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/af3c3411b68ec4abe923a3913412b6c384056103/D5/S1/Words/Sumfree/StrictTwoSumfreePreperiodRefutation.lean"
+      },
+      "lineage": "collected:van-berkel-bosma-2026-conjecture-9:s2",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "van-berkel-bosma-2026-conjecture-9",
+      "scope": "in_scope",
+      "statement": "For integers $f\\ge5$, $k\\ge1$ and seeds $f,2kf+1$, the strict greedy\n$2$-sumfree sequence has the least gap period $k(f+2)$ predicted by van Berkel and Bosma. Their preperiod prediction, using $h=k-1$ in Definition~8, holds exactly for $k\\ge3$.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Van Berkel and Bosma's preperiod conjecture for greedy 2-sumfree sequences: a short proof of the FlareZ123 classification for one residue class",
+      "toolchain": null,
+      "version": 3,
+      "work": "van-berkel-bosma-2026-conjecture-9"
+    }
+  ]
+}

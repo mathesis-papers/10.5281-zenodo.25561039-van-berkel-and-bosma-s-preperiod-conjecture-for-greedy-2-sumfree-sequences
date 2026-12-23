@@ -1,0 +1,290 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Van Berkel and Bosma's preperiod conjecture for greedy 2-sumfree sequences: a short proof of the FlareZ123 classification for one residue class},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Strict greedy sequences; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Van Berkel and Bosma's preperiod conjecture for greedy 2-sumfree sequences: a short proof of the FlareZ123 classification for one residue class}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore\\\small ChronoAI Pte Ltd, Singapore}
+\date{23 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give an alternative proof of the FlareZ123 classification
+(12 December 2026 \cite{min,closed}) for
+$g=2kf+1$, refuting the preperiod formula in van Berkel and Bosma's
+Conjecture~9 (arXiv:2609.18522v1, \S3, p.~10) by a finite comparison
+of interval endpoints. For integers $f\ge5$ and $k\ge1$, the least
+gap period is $k(f+2)$. The least preperiod is $f+1$ for $k=1$,
+$2f+5$ for $k=2$ and $(2f+3)k+4$ thereafter. Thus the formula fails
+exactly at the first two values of $k$ in this residue class.
+\end{abstract}
+
+\section{Where the preperiod formula fails}
+For positive integers $f<g$, start $S_{f,g}$ with $s_0=f$ and $s_1=g$.
+Choose each subsequent term as the least integer above the preceding term
+that is not a sum of two distinct earlier terms. How many initial gaps must
+one discard before the gaps repeat? For seeds $5$ and $21$ the answer is $15$, as in van Berkel and Bosma's
+Example~10 \cite[p.~10]{vb}, although their formula gives $9$.
+For $g=2kf+1$, $k\ge1$ and $f\ge5$, the prediction fails exactly when $k=1$ or $2$.
+
+Put $d=g-f$ and $D_i=s_i-s_{i-1}$ for $i\ge1$. Following
+\cite[pp.~1--2]{vb}, let $Q(d,f)$ be the least $q\ge0$ for which some
+positive $p$ satisfies $D_{i+p}=D_i$ for every $i>q$, and let $P(d,f)$
+be the least such period. Conjecture~9 \cite[\S3, p.~10]{vb} reads
+\begin{quote}
+For all $f,d=g-f\ge1$ the strict, greedy $2$-sum sequence $S_{f,g}$
+is ultimately periodic with preperiod length $Q(d,f)=K_r(d,f)$,
+where $r\equiv d\bmod 2f$.
+\end{quote}
+Definition~8 \cite[pp.~7--8]{vb} uses $d=r+2fh$, $1\le r\le2f$,
+and writes the branch for $f\ge5$ as $K_r(h,f)$. We evaluate the
+conjecture using this quotient $h$. For $g=2kf+1$ we have $r=f+1$ and $h=k-1$.
+Clause (e) gives $(2f+3)k+4$ before corrections. Clauses (k0) and
+(k1) subtract $3f+1$ at $k=1$ and $4f+1$ at $k=2$, respectively.
+Thus the predictions are $6-f$, $9$, then $(2f+3)k+4$.
+
+\begin{theorem}\label{th}
+Let $f\ge5$, $k\ge1$ be integers. For the strict greedy $2$-sumfree
+sequence with seeds $f,2kf+1$, the least period $P$ and least
+preperiod $Q$ of the first differences are
+\[
+ P=k(f+2),\qquad Q=\begin{cases}
+ f+1& k=1,\\
+ 2f+5& k=2,\\
+ (2f+3)k+4& k\ge3.
+ \end{cases}
+\]
+\end{theorem}
+
+\section{Four blocks}
+The certificate packet submitted by Ricardo Pinho \cite{pin} and the
+computations of Laclair \cite[\S\S3--4]{lac} give other counterexamples. Laclair's Table~2 reports agreement in all 165 tests
+of clause (e) with $h\ge3$. The FlareZ123 repository presents a computer-assisted
+classification for all seeds \cite{all,min,closed}. Theorem~\ref{th}
+is the case $g=2kf+1$, $f\ge5$ of the tables in \cite{min,closed}.
+Here we replace integer-set projection by comparing interval endpoints
+separately for cell indices and for offsets.
+
+Put $m=(6k-1)f+1$. We rewrite the intervals from
+\texttt{even\_rows(1)} \cite[lines 52--96]{rows} in cells of length
+$2f$. In block $j\ge0$, a cell $t$ with offsets $U$ contributes
+all $jm+2ft+u$ with $u\in U$. Write $B_j$ for the resulting set of
+positions $2ft+u$ relative to the start of the block. Intervals are
+inclusive. A row with an empty index range contributes nothing.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Cell $t$ & Offsets & Condition\\ \midrule
+$0$ & $f$ & always\\
+$0$ & $f-1$ & $j\ge2$ or $(j,k)=(1,1)$\\
+$k-1$ & $f-1$ & $j=1$, $k\ge2$\\
+$1\le t<k$ & $f-1$ & $j\ge2$\\
+$2\le t<k$ & $f-2$ & $j\ge3$\\ \midrule
+$k+i$, $0\le i<k$ & $[1, f]$ & $j=0$\\
+$k+i$, $0\le i<k$ & $[1+[i=0], f-1-[j\ge2\text{ and }i\ge2]]$ & $j\ge1$\\ \midrule
+$2k$ & $1,2$ & always\\
+$2k+i$, $1\le i<k$ & $1$ & always\\
+$2k+i$, $1\le i<k$ & $0$ & $i=1$ or $j\ge1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+A bracketed condition is one if true and zero otherwise. The rows
+give $B_j=B_3$ for $j\ge3$. For example, when $k=2$ the position
+$f-1$ is missing in block one because $m+f-1=12f=5f+7f$.
+Both summands occur in block zero.
+
+\subsection*{Certifying the greedy rule}
+The table starts with $f,g$. In block $n$ let $I_n=[0,m-1]$ for
+$n>0$ and $I_0=[g+1,m-1]$. We verify
+\begin{equation}\label{eq}
+ I_n\setminus B_n =
+ I_n\cap\bigcup_{c=0}^1\ \bigcup_{\substack{0\le a\le b\\a+b=n-c}}
+ \{x+y-cm:x\in B_a,\ y\in B_b,\ a<b\ \text{or}\ x<y\}.
+\end{equation}
+Here $c$ is the carry. Since $0\le x,y<m$, the two carries
+exhaust the sums of distinct terms landing in block $n$. Positivity makes both
+summands smaller than their sum. Induction now identifies the rows
+with the greedy sequence.
+
+It suffices to check $0\le n\le8$. Indeed for $n\ge8$ and either carry,
+$a+b\ge7$. Each $a=0,1,2$ pairs with a block of type $B_3$.
+The pair $a=3,b=n-c-3>3$ supplies the entire ordinary sumset
+$B_3+B_3$, so no other pair with $a\ge3$ adds anything. The union
+is therefore constant.
+\subsection*{Why finitely many parameters suffice}
+Represent each integer uniquely as
+$2ft+u$, where $t$ is an integer and $0\le u<2f$. A rectangle
+$[a,b]\times[c,d]$ denotes all such integers with $a\le t\le b$ and
+$c\le u\le d$. Ignore empty rectangles.
+
+Each row in the construction is a union of disjoint rectangles. Split
+the middle group at $i=0,1$ and the last group at $i=0,1$, keeping
+$i\ge2$ together in each group. In the first group use separate
+rectangles for offsets $f$, $f-1$ and $f-2$. In these rectangles the index endpoints
+are of the form $Ak+B$ with $-1\le B\le2$, and all offset endpoints
+are of the form $Cf+D$ with $-2\le D\le2$. All coefficients are integers.
+The domain $[0,m-1]$ consists of full cells $0$ through $3k-2$
+and offsets $0$ through $f$ in cell $3k-1$. The endpoint $3k-2$
+has $B=-2$ but never enters a sum. For $I_0$ start in cell $k$ at offset $2$.
+
+For two independent rectangles add the two index intervals and the two
+offset intervals separately. For distinct elements of a single rectangle
+$[a,b]\times[c,d]$ use the following union before normalizing offsets:
+\[
+ [2a+1,2b-1]\times[2c,2d]
+ \quad\cup\quad
+ [2a,2b]\times[2c+1,2d-1].
+\]
+Indeed distinct indices realize the entire first interval of indices
+and allow all offset sums. Distinct offsets give the second rectangle
+by the same argument. We used that the distinct sums from
+$[a,b]$ fill $[2a+1,2b-1]$, by pairing an endpoint with each other
+element.
+
+For carry one, subtracting $m$ subtracts $3k$ from the cell index and
+adds $f-1$ to the offset. All resulting offsets lie in $[0,4f-1]$.
+Split at $2f$ and move the upper part one cell to the right, subtracting
+$2f$ from its offsets. After these operations index constants lie
+between $-3$ and $6$ and offset constants between $-6$ and $5$.
+Indeed addition doubles the summand bounds, the distinctness rule costs
+at most one, and a carry and normalization cost at most one more in
+each coordinate.
+
+To test equality, intersection or difference of these unions, cut each
+axis at every left endpoint and every right endpoint plus one.
+Membership is constant on each resulting rectangle. Thus only the
+weak order of cuts matters, including the comparisons that discard
+empty intervals or split an offset range. Index constants for the
+cuts lie in $[-3,7]$ and offset constants in $[-6,6]$. For $k\ge15$
+and $f\ge14$ respectively, different slopes determine the order on
+their own axis, since the smallest nonzero slope difference is one.
+Equal slopes give fixed comparisons. The cases in the construction
+also stay fixed above these bounds. Hence replacing $k$ by
+$\min(k,15)$ and $f$ by $\min(f,14)$ independently preserves the
+truth of every required identity.
+
+For each of these parameter pairs, form $B_0,\ldots,B_3$.
+For $n=0,\ldots,8$ and each carry, loop over
+$0\le a\le\lfloor(n-c)/2\rfloor$, set $b=n-c-a$, and insert
+the indicated sums into one set for that $n$. Intersect with $I_n$
+and compare with $I_n\setminus B_n$. All equalities
+\eqref{eq} hold. The accompanying \texttt{verify.py} performs this
+part of the proof by exact integer enumeration.
+
+\section{Minimality}
+\begin{proof}[Proof of Theorem~\ref{th}]
+We use the last mismatch as in \cite[Minimality argument]{min}.
+The repeating membership pattern has least period $m$. Indeed for
+$k\ge2$ its unique longest run of consecutive terms is in cell $k+1$
+and has length $f-1$. For $k=1$ it is in cell $1$ and has length $f-2$.
+All other cells have shorter runs, and no run crosses a cell boundary
+or the end of a block. Any eventual period must preserve the starts
+of these longest runs, hence is a multiple of $m$.
+
+For $k\ge2$ the three groups in the table contribute
+$2k-1$, $k(f-2)+1$ and $2k$ terms to $B_3$. For $k=1$ they contribute
+$2,f-2,2$. Thus there are $k(f+2)$ terms per repeat. This is the
+least gap period, since a shorter gap period would sum to a positive
+membership period smaller than $m$.
+
+Let $L$ be the last positive integer at which actual membership
+differs from the periodic extension of $B_3$. No periodic tail can
+include $L$, since repeatedly shifting by its period would carry
+the mismatch arbitrarily far forward. From the first term above $L$
+the gaps repeat. Conversely periodic gaps from any term give periodic
+membership from that term by summing one cycle. Thus $Q$ counts all
+terms at most $L$.
+
+For $k=1$ the last discrepancy is $3f$, the last term of the middle
+group in block zero. This gives $1+f$ terms. For $k=2$ it is
+$m+f-1$, just before the first term of block one. Hence $Q=|B_0|=2f+5$.
+
+For $k\ge3$ the only missing offsets in block two relative to the tail
+are $f-2$ in cells $2$ through $k-1$. Thus $L=2m+(2k-1)f-2$.
+Block zero has $1+kf+(k+2)$ terms and block one has
+$2+k(f-1)-1+2k$. Block two contributes two terms from cell zero
+and one from each cell $1$ through $k-2$ up to $L$. The sum is
+$(2f+3)k+4$.
+
+The last discarded gap $D_Q$ shows exactly why the repetition cannot
+start earlier. For $k=1$, the gap into $4f+1$ starts at $3f$, and the
+cyclic predecessor of $4f+1$ is $3f-1$. For $k\ge2$, the gap into $L+1$
+starts at $10f+1$ if $k=2$ and at $2m+(2k-3)f-1$ otherwise,
+in both cases $2f$ below $L+1$. The cyclic predecessor of $L+1$ is $L$.
+Translating the cyclic pairs by $am$ therefore gives, for every integer
+$a\ge1$, $(D_Q,D_{Q+aP})=(f+1,f+2)$ if $k=1$ and $(2f,1)$ if $k\ge2$.
+\end{proof}
+
+\begin{corollary}
+For integers $f\ge5$, $k\ge1$ and seeds $f,2kf+1$, the strict greedy
+$2$-sumfree sequence has the least gap period $k(f+2)$ predicted by van Berkel and Bosma. Their preperiod prediction, using $h=k-1$ in Definition~8, holds exactly for $k\ge3$.
+\end{corollary}
+\begin{proof}
+For $d=(2k-1)f+1$, Definition~3(2) \cite[p.~4]{vb} gives $k(f+2)$.
+Comparing Theorem~\ref{th} with \S1 gives preperiod errors
+(actual minus predicted) of $2f-5$, $2f-4$ and $0$, respectively.
+\end{proof}
+Thus Conjectures 1 and 5 \cite[pp.~2, 6]{vb} hold on this family.
+The preperiod clause of Theorem~16 \cite[p.~14]{vb} fails here for
+$k=1$, $5\le f\le249$ and $k=2$, $5\le f\le83$, since $d\le250$
+in those ranges. The periodicity and period statements of Theorems
+16 and 17 hold on this family within their respective ranges.
+
+\paragraph{Verification.}
+For $S_{5,21}$ the
+\href{https://github.com/the-omega-institute/trureturing/blob/af3c3411b68ec4abe923a3913412b6c384056103/D5/S1/Words/Sumfree/StrictTwoSumfreePreperiodRefutation.lean}{Lean source}
+proves in \texttt{result} the negation of \texttt{claim} (least preperiod nine).
+Its \texttt{source\_gap\_refutation} excludes every positive period after nine gaps.
+The general formulas follow from the written proofs and the finite check in \S2.
+
+\begin{thebibliography}{9}
+\bibitem{vb} Daan van Berkel and Wieb Bosma,
+\emph{Periodicity conjectures for all $2$-sumfree sequences},
+\href{https://arxiv.org/abs/2609.18522v1}{arXiv:2609.18522v1} (2026).
+\bibitem{pin}
+\href{https://github.com/rpinho/math-certificates/blob/f2b5c5c1206207ab2571a418b109a679a753c9b5/conjectures/2609-18522-conj5-9/README.md}{\emph{Disproof of van Berkel and Bosma (arXiv:2609.18522v1) Conjectures 5 and 9}},
+Math certificates, submitted by Ricardo Pinho, 26 November 2026,
+\href{https://github.com/rpinho/math-certificates/blob/f2b5c5c1206207ab2571a418b109a679a753c9b5/conjectures/2609-18522-conj5-9/producer/REPORT.md}{\texttt{producer/REPORT.md}},
+``Two certificates'' (Preperiod) and ``Grid and neighborhoods''
+(Two infinite preperiod failures).
+\bibitem{lac} Jack Laclair,
+\href{https://github.com/Burlierbeaver/sumfree-preperiod-conjecture/blob/e2ecaa3d5909a4254b72c012e30d21559624fc1a/paper/paper.md}{\emph{On the Period and Preperiod Conjectures for Greedy 2-Sumfree Sequences}},
+9 December 2026.
+\bibitem{all}
+\href{https://github.com/FlareZ123/sniper/blob/a0d383b5306102f7897b8eb06af84cea08dc2f2f/problems/greedy-strict-two-sumfree-periodicity/results/complete-agent60.md}{\emph{Eventual periodicity of every strict greedy two-sumfree sequence}},
+FlareZ123 repository, 12 December 2026.
+\bibitem{min}
+\href{https://github.com/FlareZ123/sniper/blob/a0d383b5306102f7897b8eb06af84cea08dc2f2f/problems/greedy-strict-two-sumfree-periodicity/results/exact-minima-agent60.md}{\emph{Exact minimal periods and preperiods for all greedy strict 2-sumfree sequences}},
+FlareZ123 repository, 12 December 2026.
+\bibitem{closed}
+\href{https://github.com/FlareZ123/sniper/blob/a0d383b5306102f7897b8eb06af84cea08dc2f2f/problems/greedy-strict-two-sumfree-periodicity/results/closed-preperiod-agent116.md}{\emph{Closed all-seed classification of the least gap preperiod}},
+FlareZ123 repository, 12 December 2026.
+\bibitem{rows}
+\href{https://github.com/FlareZ123/sniper/blob/a0d383b5306102f7897b8eb06af84cea08dc2f2f/problems/greedy-strict-two-sumfree-periodicity/sims/remaining_sectors_agent60.py}{Interval construction for \texttt{even\_rows(1)}}, lines 52--96,
+FlareZ123 repository, 12 December 2026.
+\end{thebibliography}
+
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+\end{document}
+

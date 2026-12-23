@@ -1,0 +1,14 @@
+{
+  "doi": null,
+  "reading": {
+    "en": "https://papers.trureturing.org/10.5281-zenodo.25561039-van-berkel-and-bosma-s-preperiod-conjecture-for-greedy-2-sumfree-sequences/en/",
+    "zh": "https://papers.trureturing.org/10.5281-zenodo.25561039-van-berkel-and-bosma-s-preperiod-conjecture-for-greedy-2-sumfree-sequences/zh/"
+  },
+  "repository_url": "https://github.com/mathesis-papers/10.5281-zenodo.25561039-van-berkel-and-bosma-s-preperiod-conjecture-for-greedy-2-sumfree-sequences",
+  "schema": "mathesis.materials.v1",
+  "site_url": "https://papers.trureturing.org/10.5281-zenodo.25561039-van-berkel-and-bosma-s-preperiod-conjecture-for-greedy-2-sumfree-sequences/",
+  "slides": [],
+  "version": 3,
+  "visualizations": [],
+  "work": "van-berkel-bosma-2026-conjecture-9"
+}
